@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
+<title>展览 · 我用 AI 做过的东西 | Denzo</title>
+<meta name="description" content="Denzo 用 AI 独立开发的作品展览：网站和游戏、自动化系统、浏览器插件、小程序和 AI 工具。">
+<link rel="icon" href="https://pbs.twimg.com/profile_images/1995517992780939265/yB6SjfVD_400x400.jpg">
+<meta property="og:title" content="展览 · Denzo 用 AI 做过的东西">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+ --space:#05070c;--card:#0e131d;--card-2:#121a27;
+ --ink:#f4f6fa;--ink-2:#cfd6e1;--ink-3:#a7b1c0;--line:#1d2636;--line-2:#2a3548;
+ --gold:#f7a531;--gold-2:#ffcc6e;--gold-soft:#f7a5311f;--sky:#9fd2ff;--sky-soft:#9fd2ff1a;
+ --display:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+ --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--space);scroll-behavior:smooth}
+body{margin:0;background:var(--space);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(1.2px 1.2px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 27% 62%,#fff6 50%,transparent 51%),
+ radial-gradient(1.4px 1.4px at 44% 8%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 63% 41%,#fff5 50%,transparent 51%),
+ radial-gradient(1.2px 1.2px at 78% 22%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 88% 70%,#fff5 50%,transparent 51%),
+ radial-gradient(1000px 520px at 85% -8%,#f7a5311c,transparent 60%),radial-gradient(800px 600px at -10% 40%,#9fd2ff0d,transparent 60%)}
+a{color:var(--sky);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 72px}
+
+.topbar{position:sticky;top:0;z-index:20;background:#05070ccc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff0d}
+.topbar .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:18px}
+.topbar .brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink);text-decoration:none;font-size:15px;min-width:0}
+.topbar .brand img{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--sky)}
+.back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);text-decoration:none;font-size:14px;white-space:nowrap}
+.back:hover{color:var(--ink);border-color:var(--sky)}
+
+/* 头部：总数 */
+.hall{margin-top:28px;padding:34px 32px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,#121a27,#0b1019 60%);position:relative;overflow:hidden}
+.hall:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#f7a53126,transparent 65%);pointer-events:none}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+h1{font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.15;margin:8px 0 12px;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:38em;color:var(--ink-2);margin:0}
+.total{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+.total .big{display:flex;align-items:baseline;gap:8px}
+.total .big b{font-family:var(--mono);font-size:clamp(56px,9vw,88px);line-height:1;font-weight:600;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.total .big span{color:var(--ink-2);font-size:16px}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1;min-width:280px}
+.count{padding:12px 14px;border-radius:12px;background:#05070c80;border:1px solid var(--line-2);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.count:hover{border-color:var(--gold)}
+.count b{display:block;font-family:var(--mono);font-size:24px;line-height:1.2;color:var(--sky)}
+.count span{display:block;font-size:13px;color:var(--ink-3)}
+
+/* 筛选 */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 6px}
+.filters button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-2)}
+.filters button i{font-style:normal;font-family:var(--mono);margin-left:4px;opacity:.7}
+
+/* 展区 */
+.zone{margin-top:40px;scroll-margin-top:70px}
+.zone-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.zone-head .no{font-family:var(--mono);color:var(--gold);font-size:13px}
+.zone-head h2{margin:0;font-size:22px;font-weight:900}
+.zone-head .n{margin-left:auto;font-family:var(--mono);color:var(--ink-3);font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.item{display:flex;flex-direction:column;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);min-width:0;transition:border-color .2s,transform .2s}
+.item:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.item .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.item .ico{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:var(--sky-soft);border:1px solid #9fd2ff33}
+.item h3{margin:0;font-size:17px;font-weight:800;line-height:1.35}
+.item .type{font-size:12.5px;color:var(--ink-3)}
+.item p{margin:8px 0 12px;color:var(--ink-2);font-size:14.5px;line-height:1.7;flex:1}
+.item .hl{font-size:13.5px;color:var(--gold-2);margin:-4px 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--card-2);border:1px solid var(--line-2);color:var(--ink-3)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:14px}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links .muted{color:var(--ink-3);font-size:13px}
+.status{margin-left:auto;font-size:11.5px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.status.on{color:#7be0a5;background:#7be0a51a;border:1px solid #7be0a540}
+.status.pv{color:var(--ink-3);background:var(--card-2);border:1px solid var(--line-2)}
+.hidden{display:none!important}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-3);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between}
+footer a{text-decoration:none}
+
+@media (max-width:760px){
+ .hall{padding:26px 20px}
+ .total{flex-direction:column;align-items:stretch;gap:16px}
+ .counts{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+ .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.item,.count{transition:none}.item:hover{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+ <a class="brand" href="index.html"><img src="https://pbs.twimg.com/profile_images/1995517992780939265/yB6SjfVD_400x400.jpg" alt="">Denzo · Crypto豪哥</a>
+ <a class="back" href="index.html">← 返回作品集</a>
+</div></header>
+
+<main class="wrap">
+ <section class="hall" aria-label="展览总览">
+  <div class="kicker">Exhibition</div>
+  <h1>我用 AI 做过的<em>东西</em></h1>
+  <p class="lede">从发现需求、设计方案到上线迭代，都是我一个人借助 AI 完成的。这里按类型陈列，能公开体验的都附了入口。</p>
+  <div class="total">
+   <div class="big"><b id="total">13</b><span>件作品</span></div>
+   <div class="counts" id="counts"></div>
+  </div>
+ </section>
+
+ <div class="filters" id="filters" role="group" aria-label="按分类筛选"></div>
+
+ <section class="zone" id="web" data-name="网站和游戏">
+  <div class="zone-head"><span class="no">A</span><h2>网站和游戏</h2><span class="n"></span></div>
+  <div class="grid">
+   <article class="item">
+    <div class="top"><div class="ico">🎮</div><div><h3>囤比特币之路</h3><div class="type">在线游戏 · TG 小游戏 + 网页</div></div><span class="status on">运营中</span></div>
+    <p>和朋友一起玩的多人囤币游戏，在一局局选择里体会「1 BTC = 1 BTC」。带任务体系、新人礼包和新手实战教程。</p>
+    <div class="tags"><span class="tag">多人社交</span><span class="tag">任务体系</span><span class="tag">Cloudflare</span></div>
+    <div class="links"><a href="https://tunbtcroad.com/" target="_blank" rel="noopener">网页版 ↗</a><a href="https://t.me/BitcoinJourneyBot?startapp" target="_blank" rel="noopener">TG 小游戏 ↗</a><a href="index.html#case-game">案例详情</a></div>
+   </article>
+   <article class="item">
+    <div class="top"><div class="ico">📊</div><div><h3>币扒扒</h3><div class="type">数据网站 · 项目体检</div></div><span class="status on">运营中</span></div>
+    <p>把百强币和稳定币的收入、金库、解锁、流动性等公开数据拼在一起打分，附危机预警和机会观察，数据每小时自动更新。</p>
+    <div class="tags"><span class="tag">数据聚合</span><span class="tag">评分模型</span><span class="tag">定时任务</span></div>
+    <div class="links"><a href="https://bpp.tunbtcroad.com/" target="_blank" rel="noopener">打开网站 ↗</a></div>
+   </article>
+   <article class="item">
+    <div class="top"><div class="ico">🏝️</div><div><h3>马鞍岛情报网</h3><div class="type">私人后台 · 本地需求洞察</div></div><span class="status pv">自用</span></div>
+    <p>收集小红书上与马鞍岛相关的帖子和评论，AI 自动归类成需求、吐槽、求助、求职、招聘和生意机会，并识别图片里的信息、去重、按热度排序。</p>
+    <div class="tags"><span class="tag">AI 分类</span><span class="tag">图片识别</span><span class="tag">数据看板</span></div>
+    <div class="links"><span class="muted">带密码的私人后台，不对外开放</span></div>
+   </article>
+   <article class="item">
+    <div class="top"><div class="ico">🗂️</div><div><h3>个人作品集网站</h3><div class="type">个人网站</div></div><span class="status on">在线</span></div>
+    <p>就是你正在看的这个站。作品案例、PRD 样例、增长案例和经历都在这里，支持一键下载 PDF 版。</p>
+    <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">响应式</span></div>
+    <div class="links"><a href="index.html">返回首页</a></div>
+   </article>
+  </div>
+ </section>
+
+ <section class="zone" id="auto" data-name="自动化系统">
+  <div class="zone-head"><span class="no">B</span><h2>自动化系统</h2><span class="n"></span></div>
+  <div class="grid">
+   <article class="item">
+    <div class="top"><div class="ico">✍️</div><div><h3>星球创作者内容助手</h3><div class="type">付费服务 · AI 内容系统</div></div><span class="status on">运营中</span></div>
+    <p>多角色 AI 写作流水线（提取 → 规划 → 写作 → 审核），约 50 种写作人设，素材在云端准备好，创作者在客户端领取。</p>
+    <div class="hl">数十位付费用户 · 续费率 90%</div>
+    <div class="tags"><span class="tag">付费产品</span><span class="tag">裂变机制</span><span class="tag">AI 内容</span></div>
+    <div class="links"><a href="index.html#case-planet">案例详情</a></div>
+   </article>
+   <article class="item">
+    <div class="top"><div class="ico">🏭</div><div><h3>豪哥内容工坊</h3><div class="type">本地 + 云端内容系统</div></div><span class="status on">运行中</span></div>
+    <p>内容助手的底座：资讯和交易监控在云端运行，电脑关机也能持续产出选题；AI 按人设起草文案，支持为不同用户定制风格和授权续期。</p>
+    <div class="tags"><span class="tag">云端监控</span><span class="tag">AI 写作</span><span class="tag">授权管理</span></div>
+   </article>
+   <article class="item">
+    <div class="top"><div class="ico">📡</div><div><h3>豪哥情报台推送</h3><div class="type">Telegram 自动推送</div></div><span class="status on">运行中</span></div>
+    <p>云端定时盯盘，盯稳定币脱锚等风险信号，自动推送到 Telegram 频道；连续确认才报警，恢复后自动通知。</p>
+    <div class="tags"><span class="tag">定时任务</span><span class="tag">预警</span><span class="tag">Telegram Bot</span></div>
+   </article>
+  </div>
+ </section>
+
+ <section class="zone" id="ext" data-name="浏览器插件">
+  <div class="zone-head"><span class="no">C</span><h2>浏览器插件</h2><span class="n"></span></div>
+  <div class="grid">
+   <article class="item">
+    <div class="top"><div class="ico">🔁</div><div><h3>帖子同步助手</h3><div class="type">Chrome 插件 · 效率</div></div></div>
+    <p>在 X 发帖后约 10 秒自动同步到其他平台，按平台规则分流，多层防重复；两天迭代了 20 多个版本。</p>
+    <div class="hl">3 个平台同步 · 每天省约 30 分钟</div>
+    <div class="tags"><span class="tag">多平台分发</span><span class="tag">自动化</span></div>
+    <div class="links"><a href="index.html#case-sync">案例详情</a></div>
+   </article>
+   <article class="item">
+    <div class="top"><div class="ico">⏱️</div><div><h3>USD8 排队提交助手</h3><div class="type">Chrome 插件 · 自动化</div></div></div>
+    <p>自动识别帖子、排队提交，遇到限流自动重试；每天对账，漏交的自动补交，不用守在电脑前。</p>
+    <div class="hl">541 条自动提交</div>
+    <div class="tags"><span class="tag">流程设计</span><span class="tag">数据对账</span></div>
+    <div class="links"><a href="index.html#case-usd8">案例详情</a></div>
+   </article>
+   <article class="item">
+    <div class="top"><div class="ico">🧲</div><div><h3>马鞍岛情报收集插件</h3><div class="type">Chrome 插件 · 数据采集</div></div></div>
+    <p>刷小红书时自动识别与马鞍岛相关的帖子，抓取正文、评论和图片，过滤无关内容后上传到情报网后台。</p>
+    <div class="tags"><span class="tag">数据采集</span><span class="tag">关键词过滤</span></div>
+   </article>
+  </div>
+ </section>
+
+ <section class="zone" id="app" data-name="小程序和 AI 工具">
+  <div class="zone-head"><span class="no">D</span><h2>小程序和 AI 工具</h2><span class="n"></span></div>
+  <div class="grid">
+   <article class="item">
+    <div class="top"><div class="ico">🗺️</div><div><h3>走呗走呗</h3><div class="type">微信小程序</div></div><span class="status on">已上线</span></div>
+    <p>旅行地图小程序：点城市看景点和美食，5A 景区游玩指南，一键规划高铁 / 自驾路线（3–15 天，三种节奏）。</p>
+    <div class="hl">覆盖 225 座城市</div>
+    <div class="tags"><span class="tag">小程序</span><span class="tag">路线规划</span><span class="tag">弱网优化</span></div>
+    <div class="links"><span class="muted">微信搜索「走呗走呗」</span></div>
+   </article>
+   <article class="item">
+    <div class="top"><div class="ico">🎬</div><div><h3>DramaLens 短剧创作助手</h3><div class="type">Chrome 插件 + 本地 AI</div></div></div>
+    <p>边看短剧边在本地转写台词，AI 拆解钩子、冲突、情绪曲线和反转，支持多集整体分析，一键导出拆解报告。</p>
+    <div class="tags"><span class="tag">本地转写</span><span class="tag">AI 拆解</span><span class="tag">报告导出</span></div>
+   </article>
+   <article class="item">
+    <div class="top"><div class="ico">📖</div><div><h3>网文剧本创作 Skill</h3><div class="type">AI 写作技能</div></div></div>
+    <p>把网文和剧本创作拆成清晰步骤，AI 一步步协助推进，人设和风格不跑偏。</p>
+    <div class="tags"><span class="tag">AI Skill</span><span class="tag">流程拆解</span></div>
+   </article>
+  </div>
+ </section>
+
+ <footer>
+  <span>持续更新中 · 新作品会陆续加进来</span>
+  <span><a href="index.html">← 返回作品集</a> · <a href="index.html#contact">联系我</a></span>
+ </footer>
+</main>
+
+<script>
+(function(){
+ var zones=[].slice.call(document.querySelectorAll('.zone'));
+ var total=document.querySelectorAll('.zone .item').length;
+ document.getElementById('total').textContent=total;
+ var counts=document.getElementById('counts'),filters=document.getElementById('filters');
+ function btn(label,n,key){
+  var b=document.createElement('button');b.type='button';b.dataset.key=key;
+  b.setAttribute('aria-pressed',key==='all'?'true':'false');
+  b.innerHTML=label+'<i>'+n+'</i>';filters.appendChild(b);
+ }
+ btn('全部',total,'all');
+ zones.forEach(function(z){
+  var n=z.querySelectorAll('.item').length,name=z.dataset.name;
+  z.querySelector('.zone-head .n').textContent=n+' 件';
+  var a=document.createElement('a');a.className='count';a.href='#'+z.id;
+  a.innerHTML='<b>'+n+'</b><span>'+name+'</span>';counts.appendChild(a);
+  btn(name,n,z.id);
+ });
+ filters.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(filters.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  zones.forEach(function(z){z.classList.toggle('hidden',b.dataset.key!=='all'&&b.dataset.key!==z.id)});
+ });
+})();
+</script>
+</body>
+</html>
